@@ -1,0 +1,18 @@
+# --- 必須 ---
+PyYAML>=6.0            # 設定ファイル
+python-dotenv>=1.0     # .env 読み込み
+moviepy==1.0.3        # 動画合成（ffmpeg 必須・APIはこのバージョン前提）
+Pillow>=10.0           # 画像生成（背景・字幕焼き込み）
+numpy>=1.24            # moviepy/画像処理の補助
+
+# --- データ取得 ---
+yfinance>=0.2.40       # 相場データ
+feedparser>=6.0        # ニュース RSS
+requests>=2.31
+
+# --- 台本生成（任意。無ければテンプレートにフォールバック）---
+anthropic>=0.40        # Claude API
+
+# --- 音声合成（任意。優先順: edge-tts -> gTTS -> 無音）---
+edge-tts>=6.1          # 無料・高品質・日本語対応
+gTTS>=2.5              # フォールバック

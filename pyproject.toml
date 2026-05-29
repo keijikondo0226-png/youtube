@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "investment-shorts"
+version = "0.1.0"
+description = "投資ショート動画(相場ニュース要約)の自動生成パイプライン"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+    "moviepy==1.0.3",
+    "Pillow>=10.0",
+    "numpy>=1.24",
+    "yfinance>=0.2.40",
+    "feedparser>=6.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.40"]
+tts = ["edge-tts>=6.1", "gTTS>=2.5"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+investment-shorts = "investment_shorts.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

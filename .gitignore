@@ -1,0 +1,23 @@
+# 生成物
+/output/*
+!/output/.gitkeep
+
+# 素材（バイナリは原則コミットしない。プレースホルダのみ追跡）
+/assets/backgrounds/*
+/assets/bgm/*
+/assets/fonts/*
+!/assets/**/.gitkeep
+!/assets/**/README.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# 環境変数
+.env
+
+# OS
+.DS_Store

@@ -1,0 +1,65 @@
+# 投資ショート動画パイプライン設定
+# すべての項目に妥当なデフォルトがあり、未指定でも動作します。
+
+# ----- 動画の基本仕様 -----
+video:
+  width: 1080          # 縦型 9:16
+  height: 1920
+  fps: 30
+  target_seconds: 45   # 目標尺（台本長の目安に使用。実尺は音声に追従）
+  background_color: "#0B1F33"   # 背景（素材が無い場合のベタ塗り）
+  accent_color: "#39C0ED"       # 見出し・強調の色
+  text_color: "#FFFFFF"
+  font: ""             # フォントファイルパス（空ならNoto等を自動探索）
+  # assets/backgrounds に画像/動画があればランダムに使用。空なら単色背景。
+  use_background_assets: true
+  bgm:
+    enabled: true      # assets/bgm に音源があればBGMを敷く
+    volume: 0.12       # ナレーションに対するBGM音量比
+
+# ----- 取得する相場データ -----
+market:
+  # yfinance のティッカー。表示名は日本語ラベル。
+  symbols:
+    - {ticker: "^N225",    label: "日経平均"}
+    - {ticker: "^GSPC",    label: "S&P500"}
+    - {ticker: "^IXIC",    label: "ナスダック"}
+    - {ticker: "USDJPY=X", label: "ドル円"}
+    - {ticker: "BTC-USD",  label: "ビットコイン"}
+  top_movers: 3        # 値動きの大きい順に台本で触れる数
+
+# ----- ニュースソース（RSS）-----
+news:
+  enabled: true
+  max_headlines: 5
+  feeds:
+    - "https://news.yahoo.co.jp/rss/categories/business.xml"
+    - "https://assets.wor.jp/rss/rdf/reuters/business.rdf"
+
+# ----- 台本生成 -----
+script:
+  provider: "auto"     # auto | claude | template  （autoはキーがあればClaude）
+  model: ""            # 空なら .env の ANTHROPIC_MODEL → コードのデフォルト
+  tone: "落ち着いた解説調。専門用語は噛み砕く。煽らない。"
+  max_chars: 360       # ナレーション本文の目安文字数（尺に直結）
+  # 投資助言と誤認されないための必須免責（説明欄と末尾テロップに使用）
+  disclaimer: "※本動画は情報提供であり投資助言ではありません。投資判断はご自身の責任で。"
+
+# ----- 音声合成 (TTS) -----
+tts:
+  engine: "auto"       # auto | edge | gtts | silent
+  edge_voice: "ja-JP-NanamiNeural"   # edge-tts の日本語ボイス
+  rate: "+8%"          # 読み上げ速度（edge-tts）
+  gtts_lang: "ja"
+
+# ----- 出力（投稿用メタデータ）-----
+output:
+  dir: "output"
+  title_template: "【{date}の相場】{headline}"
+  hashtags:
+    - "#投資"
+    - "#資産運用"
+    - "#相場"
+    - "#日経平均"
+    - "#NISA"
+    - "#shorts"
